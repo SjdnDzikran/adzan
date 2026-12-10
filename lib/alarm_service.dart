@@ -25,7 +25,11 @@ class AlarmService {
     visibility: NotificationVisibility.public,
   );
 
-  static const _ios = DarwinNotificationDetails(presentAlert: true, presentSound: true, presentBanner: true);
+  static const _ios = DarwinNotificationDetails(
+    presentAlert: true,
+    presentSound: true,
+    presentBanner: true,
+  );
 
   Future<void> init() async {
     tzdata.initializeTimeZones();
@@ -44,12 +48,16 @@ class AlarmService {
   Future<bool> isAllowed() async {
     if (Platform.isAndroid) {
       return await _plugin
-              .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+              .resolvePlatformSpecificImplementation<
+                AndroidFlutterLocalNotificationsPlugin
+              >()
               ?.areNotificationsEnabled() ??
           false;
     }
     final opts = await _plugin
-        .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >()
         ?.checkPermissions();
     return opts?.isEnabled ?? false;
   }
@@ -57,12 +65,16 @@ class AlarmService {
   Future<bool> requestPermission() async {
     if (Platform.isAndroid) {
       return await _plugin
-              .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+              .resolvePlatformSpecificImplementation<
+                AndroidFlutterLocalNotificationsPlugin
+              >()
               ?.requestNotificationsPermission() ??
           false;
     }
     return await _plugin
-            .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+            .resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin
+            >()
             ?.requestPermissions(alert: true, sound: true) ??
         false;
   }
@@ -80,7 +92,10 @@ class AlarmService {
         scheduledDate: p.time,
         title: p.name,
         body: "It's time for ${p.name} · $hh:$mm",
-        notificationDetails: const NotificationDetails(android: _android, iOS: _ios),
+        notificationDetails: const NotificationDetails(
+          android: _android,
+          iOS: _ios,
+        ),
         androidScheduleMode: AndroidScheduleMode.alarmClock,
       );
     }

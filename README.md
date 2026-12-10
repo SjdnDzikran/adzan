@@ -2,6 +2,12 @@
 
 One job: an alarm at each of the five daily prayers (Subuh, Dzuhur, Ashar, Maghrib, Isya). No settings.
 
+<p>
+  <img src="design/screenshots/permission.png" width="240" alt="Permission screen">
+  <img src="design/screenshots/active.png" width="240" alt="Active screen">
+  <img src="design/screenshots/alarm.png" width="240" alt="Isya alarm firing with the app closed">
+</p>
+
 ## How it works
 
 - **Alarms run on the device, with no server.** Prayer times are scheduled as *local notifications* (`flutter_local_notifications`). The OS fires them at the set minute even when the app is closed or the phone is locked. Android uses `AlarmManager.setAlarmClock` and the alarm audio stream.

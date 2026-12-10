@@ -9,10 +9,12 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final alarms = AlarmService();
   await alarms.init();
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark.copyWith(
-    statusBarColor: const Color(0x00000000),
-    systemNavigationBarColor: const Color(0x00000000),
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    SystemUiOverlayStyle.dark.copyWith(
+      statusBarColor: const Color(0x00000000),
+      systemNavigationBarColor: const Color(0x00000000),
+    ),
+  );
   runApp(AdzanApp(alarms: alarms));
 }
 
@@ -29,7 +31,10 @@ class AdzanApp extends StatelessWidget {
       theme: ThemeData(
         fontFamily: 'Allo',
         scaffoldBackgroundColor: Palette.paper,
-        colorScheme: ColorScheme.fromSeed(seedColor: Palette.spot, surface: Palette.paper),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Palette.spot,
+          surface: Palette.paper,
+        ),
       ),
       home: HomeScreen(alarms: alarms),
     );

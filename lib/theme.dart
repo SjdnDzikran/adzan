@@ -15,14 +15,23 @@ abstract final class Palette {
 const easeOut = Cubic(0.2, 0, 0, 1);
 
 /// Allo at roundness 50 (the "friendly" default) and a given weight.
-TextStyle allo(double size, {double weight = 400, Color color = Palette.ink, double? height, double? tracking}) {
+TextStyle allo(
+  double size, {
+  double weight = 400,
+  Color color = Palette.ink,
+  double? height,
+  double? tracking,
+}) {
   return TextStyle(
     fontFamily: 'Allo',
     fontSize: size,
     color: color,
     height: height,
     letterSpacing: tracking,
-    fontVariations: [FontVariation('wght', weight), const FontVariation('ROND', 50)],
+    fontVariations: [
+      FontVariation('wght', weight),
+      const FontVariation('ROND', 50),
+    ],
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 }

@@ -34,7 +34,12 @@ class PrayerSchedule {
   List<Prayer> get today {
     final n = now;
     return prayers
-        .where((p) => p.time.year == n.year && p.time.month == n.month && p.time.day == n.day)
+        .where(
+          (p) =>
+              p.time.year == n.year &&
+              p.time.month == n.month &&
+              p.time.day == n.day,
+        )
         .toList();
   }
 
@@ -60,17 +65,24 @@ class PrayerService {
   Future<PrayerSchedule> load() async {
     final prefs = await SharedPreferences.getInstance();
     final now = DateTime.now();
-    final months = [DateTime(now.year, now.month), DateTime(now.year, now.month + 1)];
+    final months = [
+      DateTime(now.year, now.month),
+      DateTime(now.year, now.month + 1),
+    ];
 
     try {
       final pos = await _position();
       final bodies = <String>[];
       for (final m in months) {
-        final uri = Uri.https('api.aladhan.com', '/v1/calendar/${m.year}/${m.month}', {
-          'latitude': pos.$1.toStringAsFixed(4),
-          'longitude': pos.$2.toStringAsFixed(4),
-          'method': '${_method(pos.$1, pos.$2)}',
-        });
+        final uri = Uri.https(
+          'api.aladhan.com',
+          '/v1/calendar/${m.year}/${m.month}',
+          {
+            'latitude': pos.$1.toStringAsFixed(4),
+            'longitude': pos.$2.toStringAsFixed(4),
+            'method': '${_method(pos.$1, pos.$2)}',
+          },
+        );
         final res = await http.get(uri).timeout(const Duration(seconds: 15));
         if (res.statusCode != 200) throw Exception('Aladhan ${res.statusCode}');
         bodies.add(res.body);
@@ -93,24 +105,41 @@ class PrayerService {
   /// GPS when allowed, otherwise a city-level guess from the IP address.
   Future<(double, double)> _position() async {
     try {
-      if (await Geolocator.isLocationServiceEnabled()) {
-        var perm = await Geolocator.checkPermission();
-        if (perm == LocationPermission.denied) {
-          perm = await Geolocator.requestPermission();
-        }
-        if (perm == LocationPermission.always || perm == LocationPermission.whileInUse) {
-          final p = await Geolocator.getCurrentPosition(
-            locationSettings: const LocationSettings(accuracy: LocationAccuracy.low),
-          ).timeout(const Duration(seconds: 10));
-          return (p.latitude, p.longitude);
-        }
-      }
+      return await _gps();
     } catch (_) {
       // Fall through to the IP lookup.
     }
-    final res = await http.get(Uri.https('ipwho.is', '/')).timeout(const Duration(seconds: 10));
+    final res = await http
+        .get(Uri.https('ipwho.is', '/'))
+        .timeout(const Duration(seconds: 10));
     final j = jsonDecode(res.body) as Map<String, dynamic>;
-    return ((j['latitude'] as num).toDouble(), (j['longitude'] as num).toDouble());
+    return (
+      (j['latitude'] as num).toDouble(),
+      (j['longitude'] as num).toDouble(),
+    );
+  }
+
+  Future<(double, double)> _gps() async {
+    // Every step is capped: on some devices the location stack never answers.
+    const wait = Duration(seconds: 10);
+    if (await Geolocator.isLocationServiceEnabled().timeout(wait)) {
+      var perm = await Geolocator.checkPermission().timeout(wait);
+      if (perm == LocationPermission.denied) {
+        perm = await Geolocator.requestPermission().timeout(
+          const Duration(minutes: 1),
+        );
+      }
+      if (perm == LocationPermission.always ||
+          perm == LocationPermission.whileInUse) {
+        final p = await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.low,
+          ),
+        ).timeout(wait);
+        return (p.latitude, p.longitude);
+      }
+    }
+    throw StateError('Location unavailable');
   }
 
   /// Turns raw Aladhan `/v1/calendar` responses into one sorted schedule.
@@ -121,15 +150,25 @@ class PrayerService {
       final days = (jsonDecode(body) as Map<String, dynamic>)['data'] as List;
       for (final d in days.cast<Map<String, dynamic>>()) {
         location ??= tz.getLocation(d['meta']['timezone'] as String);
-        final date = (d['date']['gregorian']['date'] as String).split('-'); // DD-MM-YYYY
+        final date = (d['date']['gregorian']['date'] as String).split(
+          '-',
+        ); // DD-MM-YYYY
         final timings = d['timings'] as Map<String, dynamic>;
         for (final entry in prayerNames.entries) {
           final hm = (timings[entry.key] as String).substring(0, 5).split(':');
-          prayers.add(Prayer(
-            entry.value,
-            tz.TZDateTime(location, int.parse(date[2]), int.parse(date[1]), int.parse(date[0]),
-                int.parse(hm[0]), int.parse(hm[1])),
-          ));
+          prayers.add(
+            Prayer(
+              entry.value,
+              tz.TZDateTime(
+                location,
+                int.parse(date[2]),
+                int.parse(date[1]),
+                int.parse(date[0]),
+                int.parse(hm[0]),
+                int.parse(hm[1]),
+              ),
+            ),
+          );
         }
       }
     }

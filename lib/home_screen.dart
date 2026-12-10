@@ -74,7 +74,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           _loadFailed = false;
         });
       }
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('Adzan load failed: $e\n$st');
       if (mounted) setState(() => _loadFailed = _schedule == null);
     }
   }
@@ -112,7 +113,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             switchOutCurve: easeOut,
             child: bg == null
                 ? const ColoredBox(color: Palette.paper)
-                : Image.asset(bg, key: ValueKey(bg), fit: BoxFit.cover, alignment: Alignment.topCenter),
+                : Image.asset(
+                    bg,
+                    key: ValueKey(bg),
+                    fit: BoxFit.cover,
+                    alignment: Alignment.topCenter,
+                  ),
           ),
           SafeArea(
             child: AnimatedSwitcher(
@@ -122,19 +128,26 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               transitionBuilder: (child, anim) => FadeTransition(
                 opacity: anim,
                 child: SlideTransition(
-                  position: Tween(begin: const Offset(0, 0.02), end: Offset.zero).animate(anim),
+                  position: Tween(
+                    begin: const Offset(0, 0.02),
+                    end: Offset.zero,
+                  ).animate(anim),
                   child: child,
                 ),
               ),
               child: switch (_phase) {
                 _Phase.checking => const SizedBox.shrink(),
-                _Phase.needsPermission => _PermissionView(key: const ValueKey('p'), busy: _busy, onAllow: _allow),
+                _Phase.needsPermission => _PermissionView(
+                  key: const ValueKey('p'),
+                  busy: _busy,
+                  onAllow: _allow,
+                ),
                 _Phase.active => _ActiveView(
-                    key: const ValueKey('a'),
-                    schedule: _schedule,
-                    failed: _loadFailed,
-                    onRetry: _loadAndSchedule,
-                  ),
+                  key: const ValueKey('a'),
+                  schedule: _schedule,
+                  failed: _loadFailed,
+                  onRetry: _loadAndSchedule,
+                ),
               },
             ),
           ),
@@ -158,14 +171,20 @@ class _PermissionView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Spacer(),
-          Text('Let Adzan call you\nto prayer.', style: allo(36, weight: 640, height: 1.08, tracking: -0.6)),
+          Text(
+            'Let Adzan call you\nto prayer.',
+            style: allo(36, weight: 640, height: 1.08, tracking: -0.6),
+          ),
           const SizedBox(height: 14),
           Text(
             'Five gentle alarms a day, at Subuh, Dzuhur, Ashar, Maghrib and Isya. Nothing else.',
             style: allo(17, color: Palette.dim, height: 1.4),
           ),
           const SizedBox(height: 32),
-          _PressableButton(label: busy ? 'One moment…' : 'Allow notifications', onTap: onAllow),
+          _PressableButton(
+            label: busy ? 'One moment…' : 'Allow notifications',
+            onTap: onAllow,
+          ),
         ],
       ),
     );
@@ -173,7 +192,12 @@ class _PermissionView extends StatelessWidget {
 }
 
 class _ActiveView extends StatelessWidget {
-  const _ActiveView({super.key, required this.schedule, required this.failed, required this.onRetry});
+  const _ActiveView({
+    super.key,
+    required this.schedule,
+    required this.failed,
+    required this.onRetry,
+  });
 
   final PrayerSchedule? schedule;
   final bool failed;
@@ -189,8 +213,12 @@ class _ActiveView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Spacer(),
-            Text(failed ? 'Couldn’t reach the prayer times.' : 'Finding your prayer times…',
-                style: allo(22, weight: 560)),
+            Text(
+              failed
+                  ? 'Couldn’t reach the prayer times.'
+                  : 'Finding your prayer times…',
+              style: allo(22, weight: 560),
+            ),
             if (failed) ...[
               const SizedBox(height: 20),
               _PressableButton(label: 'Try again', onTap: onRetry),
@@ -215,10 +243,19 @@ class _ActiveView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Next · ${next.name}', style: allo(17, weight: 520, color: Palette.dim)),
-                  Text(_hm(next.time), style: allo(76, weight: 700, height: 1.0, tracking: -2.5)),
+                  Text(
+                    'Next · ${next.name}',
+                    style: allo(17, weight: 520, color: Palette.dim),
+                  ),
+                  Text(
+                    _hm(next.time),
+                    style: allo(76, weight: 700, height: 1.0, tracking: -2.5),
+                  ),
                   const SizedBox(height: 4),
-                  Text('in ${_until(next.time.difference(now))}', style: allo(17, color: Palette.dim)),
+                  Text(
+                    'in ${_until(next.time.difference(now))}',
+                    style: allo(17, color: Palette.dim),
+                  ),
                 ],
               ),
             ),
@@ -245,7 +282,12 @@ class _ActiveView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Center(child: Text('Alarms are on. Nothing to set.', style: allo(14, color: Palette.dim))),
+          Center(
+            child: Text(
+              'Alarms are on. Nothing to set.',
+              style: allo(14, color: Palette.dim),
+            ),
+          ),
         ],
       ),
     );
@@ -263,7 +305,12 @@ class _ActiveView extends StatelessWidget {
 }
 
 class _PrayerRow extends StatelessWidget {
-  const _PrayerRow({required this.prayer, required this.isNext, required this.isPast, required this.divider});
+  const _PrayerRow({
+    required this.prayer,
+    required this.isNext,
+    required this.isPast,
+    required this.divider,
+  });
 
   final Prayer prayer;
   final bool isNext;
@@ -276,7 +323,9 @@ class _PrayerRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
       decoration: BoxDecoration(
-        border: divider ? const Border(bottom: BorderSide(color: Palette.rule, width: 0.5)) : null,
+        border: divider
+            ? const Border(bottom: BorderSide(color: Palette.rule, width: 0.5))
+            : null,
       ),
       child: Row(
         children: [
@@ -291,8 +340,16 @@ class _PrayerRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Expanded(child: Text(prayer.name, style: allo(19, weight: isNext ? 640 : 460, color: color))),
-          Text(_ActiveView._hm(prayer.time), style: allo(19, weight: isNext ? 640 : 460, color: color)),
+          Expanded(
+            child: Text(
+              prayer.name,
+              style: allo(19, weight: isNext ? 640 : 460, color: color),
+            ),
+          ),
+          Text(
+            _ActiveView._hm(prayer.time),
+            style: allo(19, weight: isNext ? 640 : 460, color: color),
+          ),
         ],
       ),
     );
@@ -331,8 +388,14 @@ class _PressableButtonState extends State<_PressableButton> {
             width: double.infinity,
             height: 58,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: Palette.ink, borderRadius: BorderRadius.circular(999)),
-            child: Text(widget.label, style: allo(18, weight: 600, color: Palette.paper)),
+            decoration: BoxDecoration(
+              color: Palette.ink,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              widget.label,
+              style: allo(18, weight: 600, color: Palette.paper),
+            ),
           ),
         ),
       ),
