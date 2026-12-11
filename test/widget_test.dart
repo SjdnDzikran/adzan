@@ -36,5 +36,9 @@ void main() {
       'Maghrib',
       'Isya',
     ]);
+
+    final secondDay = s.dayOf(s.prayers[7]);
+    expect(secondDay, hasLength(5));
+    expect(secondDay.every((p) => p.time.day == 2), isTrue);
   });
 }

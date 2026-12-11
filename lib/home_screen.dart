@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'alarm_service.dart';
+import 'prayer_bento.dart';
 import 'prayer_service.dart';
 import 'theme.dart';
 
@@ -229,126 +230,17 @@ class _ActiveView extends StatelessWidget {
     }
 
     final next = s.next;
-    final now = s.now;
-    final today = s.today;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Spacer(),
           if (next != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Next · ${next.name}',
-                    style: allo(17, weight: 520, color: Palette.dim),
-                  ),
-                  Text(
-                    _hm(next.time),
-                    style: allo(76, weight: 700, height: 1.0, tracking: -2.5),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'in ${_until(next.time.difference(now))}',
-                    style: allo(17, color: Palette.dim),
-                  ),
-                ],
-              ),
-            ),
-          const SizedBox(height: 24),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: Palette.paper.withValues(alpha: 0.86),
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: Palette.line),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              child: Column(
-                children: [
-                  for (var i = 0; i < today.length; i++)
-                    _PrayerRow(
-                      prayer: today[i],
-                      isNext: identical(today[i], next),
-                      isPast: !today[i].time.isAfter(now),
-                      divider: i < today.length - 1,
-                    ),
-                ],
-              ),
-            ),
-          ),
+            PrayerBento(day: s.dayOf(next), next: next, now: s.now),
           const SizedBox(height: 14),
-          Center(
-            child: Text(
-              'Alarms are on. Nothing to set.',
-              style: allo(14, color: Palette.dim),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  static String _hm(DateTime t) =>
-      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
-
-  static String _until(Duration d) {
-    final mins = (d.inSeconds / 60).ceil();
-    if (mins < 60) return '$mins min';
-    final h = mins ~/ 60, m = mins % 60;
-    return m == 0 ? '${h}h' : '${h}h ${m}m';
-  }
-}
-
-class _PrayerRow extends StatelessWidget {
-  const _PrayerRow({
-    required this.prayer,
-    required this.isNext,
-    required this.isPast,
-    required this.divider,
-  });
-
-  final Prayer prayer;
-  final bool isNext;
-  final bool isPast;
-  final bool divider;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = isPast ? Palette.dim : Palette.ink;
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14),
-      decoration: BoxDecoration(
-        border: divider
-            ? const Border(bottom: BorderSide(color: Palette.rule, width: 0.5))
-            : null,
-      ),
-      child: Row(
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            curve: easeOut,
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: isNext ? Palette.spot : const Color(0x00000000),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              prayer.name,
-              style: allo(19, weight: isNext ? 640 : 460, color: color),
-            ),
-          ),
           Text(
-            _ActiveView._hm(prayer.time),
-            style: allo(19, weight: isNext ? 640 : 460, color: color),
+            'Alarms are on. Nothing to set.',
+            style: allo(14, color: Palette.dim),
           ),
         ],
       ),

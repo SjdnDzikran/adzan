@@ -31,17 +31,15 @@ class PrayerSchedule {
 
   tz.TZDateTime get now => tz.TZDateTime.now(location);
 
-  List<Prayer> get today {
-    final n = now;
-    return prayers
-        .where(
-          (p) =>
-              p.time.year == n.year &&
-              p.time.month == n.month &&
-              p.time.day == n.day,
-        )
-        .toList();
-  }
+  /// The five prayers on the same calendar day as [p].
+  List<Prayer> dayOf(Prayer p) => prayers
+      .where(
+        (q) =>
+            q.time.year == p.time.year &&
+            q.time.month == p.time.month &&
+            q.time.day == p.time.day,
+      )
+      .toList();
 
   Prayer? get next {
     final n = now;

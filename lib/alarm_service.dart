@@ -91,7 +91,7 @@ class AlarmService {
         id: i,
         scheduledDate: p.time,
         title: p.name,
-        body: "It's time for ${p.name} · $hh:$mm",
+        body: "It's $hh:$mm, time for ${p.name}.",
         notificationDetails: const NotificationDetails(
           android: _android,
           iOS: _ios,
