@@ -90,3 +90,7 @@ Rejected candidates are preserved in `/Users/dzikran/dev/adzan/design/candidates
 - `bg_active_cand2.png` *(rejected)* — Pulled-back morning hills without the left archway; loses the direct 1:1 visual continuity with the winning `bg_permission` scene and leaves slight side margins on the hills.
 - `app_icon_cand1.png` *(rejected)* — White dome + floating yellow crescent on cobalt blue; clean at 32 px, but the dome risks reading slightly like a white igloo/tent at tiny sizes when the detached crescent shrinks.
 - `app_icon_cand2.png` *(rejected)* — Tilted white lantern on Allo orange; great tactility, but weaker product specificity (could read as a camping or sleep-lamp app without an Islamic crescent/dome cue).
+
+## Icon change (2026-12-11)
+
+The user chose the blue candidate, a white dome with a yellow crescent (`design/candidates/app_icon_cand1.png`), over the teal crescent-and-mosque icon. The teal version is kept as `design/candidates/app_icon_teal*.png`. The Android adaptive foreground was keyed out of the blue background and scaled so the symbol fits the 66% safe zone (bbox diagonal 660px). Adaptive background colour: `#0B7CE9`.
