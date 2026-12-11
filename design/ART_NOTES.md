@@ -94,3 +94,34 @@ Rejected candidates are preserved in `/Users/dzikran/dev/adzan/design/candidates
 ## Icon change (2026-12-11)
 
 The user chose the blue candidate, a white dome with a yellow crescent (`design/candidates/app_icon_cand1.png`), over the teal crescent-and-mosque icon. The teal version is kept as `design/candidates/app_icon_teal*.png`. The Android adaptive foreground was keyed out of the blue background and scaled so the symbol fits the 66% safe zone (bbox diagonal 660px). Adaptive background colour: `#0B7CE9`.
+
+---
+
+## Bento tiles
+
+Five full-bleed `1024 × 1024` opaque sRGB PNG (`RGB`, `hasAlpha: no`) prayer tiles matching the matte editorial watercolor + fine-pencil architectural world of `bg_permission.png` and `bg_active.png`. Each tile keeps the top-left text safe zone (`x 0%–60%`, `y 0%–40%`) calm sky wash only, and places its architectural and sky motifs in the lower-middle / right so both `1:1` square (and `~2:1.9` hero) and `1.6:1` centre-cropped landscape (`y 18.75%–81.25%`) cards preserve the complete subject.
+
+### Measured Top-Left Colour & Contrast (`x 0–60%`, `y 0–40%`)
+
+| Asset | Dimensions | Top-Left Avg Hex | Contrast vs `#111111` | Contrast vs `#FCFCFC` | Worst-Pixel Contrast (Target Ink) | 1.6:1 Crop Top-Left Contrast | Required Text Colour |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `assets/images/tile_subuh.png` | `1024 × 1024` | **`#DAE1EE`** | **14.37:1** | 1.28:1 | 9.76:1 | 15.52:1 | **`#111111`** |
+| `assets/images/tile_dzuhur.png` | `1024 × 1024` | **`#DAE9F2`** | **15.21:1** | 1.21:1 | 11.61:1 | 15.67:1 | **`#111111`** |
+| `assets/images/tile_ashar.png` | `1024 × 1024` | **`#F3E4C9`** | **15.06:1** | 1.22:1 | 12.60:1 | 15.56:1 | **`#111111`** |
+| `assets/images/tile_maghrib.png` | `1024 × 1024` | **`#F6DBCB`** | **14.31:1** | 1.29:1 | 11.22:1 | 15.08:1 | **`#111111`** |
+| `assets/images/tile_isya.png` | `1024 × 1024` | **`#1A2543`** | 1.25:1 | **14.73:1** | 8.10:1 | 13.91:1 | **`#FCFCFC`** |
+
+### Candidate & Post-Processing Notes
+- **Quota note:** All 5 tiles completed Candidate 1 via the native Gemini image model (`generate_image`), anchored to `bg_permission.png` and `bg_active.png`; Candidate 2 for each tile hit a model quota limit (`RESOURCE_EXHAUSTED`, HTTP 429) and was not retried.
+- **Raw originals preserved:** Untouched `1024 × 1024` PNG exports of each generated candidate are kept in `/Users/dzikran/dev/adzan/design/candidates/tiles/tile_<prayer>_cand1_raw.png`.
+- **Finishing pass:** Applied a minimal square edge trim (~2–3% outer rim) to remove subtle deckled paper-edge notches for seamless full-bleed card rounding, and removed two tiny stray pinprick stars inside `tile_isya`'s top-left `x 0–60%, y 0–40%` safe zone so every single pixel in all five top-left text zones exceeds `8:1` contrast against its required ink.
+
+### Prompts Used
+
+All five prompts shared the same visual anchor: hand-painted minimalist editorial matte watercolor on subtle cold-press watercolor paper with ultra-delicate light pencil/graphite hairline architectural contours matching `bg_permission.png` and `bg_active.png`, full-bleed edge-to-edge washes, calm empty top-left safe zone (`x 0–60%`, `y 0–45%`), focal subjects positioned in the lower-middle/right to survive `1:1` and `1.6:1` centre crops, and no text, letters, numbers, calligraphy, people, faces, or logos.
+
+- **`tile_subuh.png` (Pre-dawn):** Airy pale pastel periwinkle-indigo upper sky wash (`#D4DDF2`–`#DCE4F5`) softening downward into a faint misty blush-peach horizon glow; twin softly rounded pale-white mosque domes and slender minaret on quiet misty rolling hills on the right-of-center, with a thin painted indigo-blue crescent moon (`#4D5CE6`) floating cleanly on the right sky.
+- **`tile_dzuhur.png` (Midday):** Clear, very light airy pastel sky-blue watercolor wash (`#E2F0FA`–`#EDF6FC`); one crisp bright-white rounded mosque dome with delicate arched clerestory windows and slender finial on pale sunlit limestone ground with a short compact overhead cool-blue-gray midday shadow, and a small high soft pale-golden midday sun orb on the right.
+- **`tile_ashar.png` (Afternoon):** Light luminous warm pale honey-amber / cream-ochre sky wash (`#F7E8CC`–`#F3DEB8`); a graceful slender tiered cream-stone minaret beside a modest low rounded dome bathed in slanting golden afternoon light, casting a long soft diagonal ochre-taupe afternoon shadow sweeping leftward across sunlit sand-ochre hills.
+- **`tile_maghrib.png` (Sunset):** Light airy pastel coral-apricot / blush-peach upper sky wash (`#F8D5C5`–`#F4C6B4`) warming into a soft coral-orange and golden-peach horizon glow; twin softly rounded dusty mauve-lavender mosque dome silhouettes and a slender minaret on the right-of-center with a warm glowing orange-gold setting sun touching the low horizon beside/behind the domes.
+- **`tile_isya.png` (Night — dark tile):** Deep, velvety midnight-indigo watercolor wash (`#1C2648`–`#283663`) on textured paper; centered-right quiet dark-indigo rounded Islamic archway and softly rounded mosque dome + minaret with a delicately drawn hanging lantern glowing warm golden-amber (`#FFAD42` / `#FFD275`) inside the arch, plus a thin pale-ivory crescent moon and a quiet handful of tiny painted stars on the right sky (top-left kept spotless deep indigo).

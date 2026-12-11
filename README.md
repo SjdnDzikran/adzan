@@ -22,7 +22,7 @@ The UI is mostly a generated illustration per state, with a thin layer of live t
 | State | Background |
 |---|---|
 | Notifications not allowed | `assets/images/bg_permission.png`, with one "Allow notifications" button |
-| Alarms active | `assets/images/bg_active.png`, with the next prayer, a countdown and today's five times |
+| Alarms active | `assets/images/bg_active.png`, with a bento grid: the next prayer as the big tile with its countdown, the other four around it, each with its own time-of-day watercolour (`assets/images/tile_*.png`) |
 
 The design language follows the [Allo](https://allo.joshpuckett.me) specimen: paper `#fcfcfc`, ink `#111`, hairline rules, one warm spot colour, and Allo itself (OFL, bundled in `assets/fonts`) at roundness 50. The art is generated with Gemini. Prompts and safe text zones are in `design/ART_NOTES.md`.
 

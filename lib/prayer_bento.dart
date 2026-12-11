@@ -150,8 +150,10 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = _dark ? Palette.paper : Palette.ink;
-    final soft = ink.withValues(alpha: 0.62);
+    // Past prayers keep their artwork and only quiet their text.
+    final base = _dark ? Palette.paper : Palette.ink;
+    final ink = past ? base.withValues(alpha: 0.5) : base;
+    final soft = base.withValues(alpha: past ? 0.42 : 0.62);
     final time = hm(prayer.time);
 
     return Semantics(
@@ -159,84 +161,79 @@ class _Tile extends StatelessWidget {
           ? 'Next prayer, ${prayer.name} at $time, in ${until(prayer.time.difference(now!))}'
           : '${prayer.name} at $time',
       excludeSemantics: true,
-      child: AnimatedOpacity(
-        opacity: past ? 0.5 : 1,
-        duration: const Duration(milliseconds: 400),
-        curve: easeOut,
-        child: DecoratedBox(
-          position: DecorationPosition.foreground,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(hero ? 26 : 20),
-            border: Border.all(color: Palette.line),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(hero ? 26 : 20),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(
-                  'assets/images/tile_${prayer.name.toLowerCase()}.png',
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) =>
-                      ColoredBox(color: _wash[prayer.name] ?? Palette.paper),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(hero ? 18 : 13),
-                  child: hero
-                      ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Next prayer',
-                              style: allo(14, weight: 500, color: soft),
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(hero ? 26 : 20),
+          border: Border.all(color: Palette.line),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(hero ? 26 : 20),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(
+                'assets/images/tile_${prayer.name.toLowerCase()}.png',
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) =>
+                    ColoredBox(color: _wash[prayer.name] ?? Palette.paper),
+              ),
+              Padding(
+                padding: EdgeInsets.all(hero ? 18 : 13),
+                child: hero
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Next prayer',
+                            style: allo(14, weight: 500, color: soft),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            prayer.name,
+                            style: allo(
+                              26,
+                              weight: 680,
+                              color: ink,
+                              height: 1.1,
                             ),
-                            const SizedBox(height: 2),
-                            Text(
-                              prayer.name,
-                              style: allo(
-                                26,
-                                weight: 680,
-                                color: ink,
-                                height: 1.1,
-                              ),
+                          ),
+                          Text(
+                            time,
+                            style: allo(
+                              44,
+                              weight: 700,
+                              color: ink,
+                              height: 1.05,
+                              tracking: -1.2,
                             ),
-                            Text(
-                              time,
-                              style: allo(
-                                44,
-                                weight: 700,
-                                color: ink,
-                                height: 1.05,
-                                tracking: -1.2,
-                              ),
+                          ),
+                          Text(
+                            'in ${until(prayer.time.difference(now!))}',
+                            style: allo(14, weight: 500, color: soft),
+                          ),
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            prayer.name,
+                            style: allo(14, weight: 500, color: soft),
+                          ),
+                          Text(
+                            time,
+                            style: allo(
+                              21,
+                              weight: 560,
+                              color: ink,
+                              height: 1.15,
                             ),
-                            Text(
-                              'in ${until(prayer.time.difference(now!))}',
-                              style: allo(14, weight: 500, color: soft),
-                            ),
-                          ],
-                        )
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              prayer.name,
-                              style: allo(14, weight: 500, color: soft),
-                            ),
-                            Text(
-                              time,
-                              style: allo(
-                                21,
-                                weight: 560,
-                                color: ink,
-                                height: 1.15,
-                              ),
-                            ),
-                          ],
-                        ),
-                ),
-              ],
-            ),
+                          ),
+                        ],
+                      ),
+              ),
+            ],
           ),
         ),
       ),
