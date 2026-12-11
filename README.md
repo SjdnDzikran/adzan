@@ -1,40 +1,42 @@
-# Adzan
+<div align="center">
+  <img src="design/readme/icon.png" width="128" height="128" alt="Adzan app icon">
+  <h1>Adzan</h1>
+  <p>A quiet little alarm for the five daily prayers.</p>
+  <p>
+    <img src="https://img.shields.io/badge/platform-iOS%20%7C%20Android-0B7CE9?style=flat-square" alt="Platform: iOS and Android">
+    <img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="License: MIT">
+  </p>
+</div>
 
-One job: an alarm at each of the five daily prayers (Subuh, Dzuhur, Ashar, Maghrib, Isya). No settings.
+Adzan does one thing. It reminds you when it's time to pray Subuh, Dzuhur, Ashar, Maghrib and Isya. There are no settings to learn. Open it once, allow notifications, and you're done.
 
-<p>
-  <img src="design/screenshots/permission.png" width="240" alt="Permission screen">
-  <img src="design/screenshots/active.png" width="240" alt="Active screen">
-  <img src="design/screenshots/alarm.png" width="240" alt="Isya alarm firing with the app closed">
+<p align="center">
+  <img src="design/readme/permission.png" width="260" alt="First launch, asking to allow notifications">
+  &nbsp;&nbsp;
+  <img src="design/readme/active.png" width="260" alt="Today's prayer times, with the next prayer as the large tile">
 </p>
 
-## How it works
+## Features
 
-- **Alarms run on the device, with no server.** Prayer times are scheduled as *local notifications* (`flutter_local_notifications`). The OS fires them at the set minute even when the app is closed or the phone is locked. Android uses `AlarmManager.setAlarmClock` and the alarm audio stream.
-- **Prayer times** come from the free [Aladhan API](https://aladhan.com/prayer-times-api), with no key. The app fetches this month and next month and caches the responses for offline use. Method: Kemenag RI (20) in and around Indonesia, Muslim World League (3) elsewhere.
-- **Location:** GPS, asked for once. If location is denied, the app guesses the city from the IP address (`ipwho.is`).
-- **Top-ups:** iOS allows at most 64 pending local notifications per app, so the app schedules the next 60 prayers (12 days) and reschedules every time it opens or returns to the foreground. If you don't open the app for more than 12 days, the alarms stop until you open it again.
+- **Five alarms a day**, at the exact minute of each prayer
+- **Rings even when the app is closed**, and on Android even when the phone is on silent
+- **Finds where you are on its own**, and the times follow you when you travel
+- **Nothing to set up**: one tap and the alarms are on
+- **Works offline** once your times have loaded
+- **Today at a glance**: the next prayer and a countdown, with the rest of the day around it
+- **Hand-painted look**: every prayer has its own watercolour, from dawn to night
+- **No accounts, no ads, no analytics**
 
-## Screens
+## Download
 
-The UI is mostly a generated illustration per state, with a thin layer of live text drawn on top:
+Adzan isn't on the App Store or Google Play yet.
 
-| State | Background |
-|---|---|
-| Notifications not allowed | `assets/images/bg_permission.png`, with one "Allow notifications" button |
-| Alarms active | `assets/images/bg_active.png`, with a bento grid: the next prayer as the big tile with its countdown, the other four around it, each with its own time-of-day watercolour (`assets/images/tile_*.png`) |
+## Credits
 
-The design language follows the [Allo](https://allo.joshpuckett.me) specimen: paper `#fcfcfc`, ink `#111`, hairline rules, one warm spot colour, and Allo itself (OFL, bundled in `assets/fonts`) at roundness 50. The art is generated with Gemini. Prompts and safe text zones are in `design/ART_NOTES.md`.
+- Prayer times from [Aladhan](https://aladhan.com)
+- Typeface: [Allo](https://allo.joshpuckett.me) by Josh Puckett, under the SIL Open Font License
+- Illustrations and icon made with Google Gemini
 
-## Run
+## License
 
-```sh
-flutter pub get
-flutter run
-```
-
-Regenerate launcher icons after changing `assets/images/app_icon*.png`:
-
-```sh
-dart run flutter_launcher_icons
-```
+The app is released under the [MIT License](LICENSE). The Allo typeface keeps its own [license](assets/fonts/OFL.txt).
