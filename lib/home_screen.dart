@@ -236,7 +236,19 @@ class _ActiveView extends StatelessWidget {
         children: [
           const Spacer(),
           if (next != null)
-            PrayerBento(day: s.dayOf(next), next: next, now: s.now),
+            // When a prayer's time arrives the next one takes the big tile.
+            // A new key makes the grid fade out and deal itself in again.
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 260),
+              switchInCurve: easeOut,
+              switchOutCurve: easeOut,
+              child: PrayerBento(
+                key: ValueKey(next.time),
+                day: s.dayOf(next),
+                next: next,
+                now: s.now,
+              ),
+            ),
           const SizedBox(height: 14),
           Text(
             'Alarms are on. Nothing to set.',

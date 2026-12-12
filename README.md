@@ -19,6 +19,7 @@ Adzan does one thing. It reminds you when it's time to pray Subuh, Dzuhur, Ashar
 ## Features
 
 - **Five alarms a day**, at the exact minute of each prayer
+- **A real Adzan**: each alarm opens with the takbir of the call to prayer from Masjidil Haram in Makkah
 - **Rings even when the app is closed**, and on Android even when the phone is on silent
 - **Finds where you are on its own**, and the times follow you when you travel
 - **Nothing to set up**: one tap and the alarms are on
@@ -35,8 +36,9 @@ Adzan isn't on the App Store or Google Play yet.
 
 - Prayer times from [Aladhan](https://aladhan.com)
 - Typeface: [Allo](https://allo.joshpuckett.me) by Josh Puckett, under the SIL Open Font License
+- Adzan recording from Masjidil Haram, Makkah, by [Seyfula Islam](https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), trimmed to its opening takbir
 - Illustrations and icon made with Google Gemini
 
 ## License
 
-The app is released under the [MIT License](LICENSE). The Allo typeface keeps its own [license](assets/fonts/OFL.txt).
+The app is released under the [MIT License](LICENSE). The Allo typeface keeps its own [license](assets/fonts/OFL.txt), and the Adzan recording keeps its CC BY 3.0 license.

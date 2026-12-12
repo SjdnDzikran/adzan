@@ -14,8 +14,18 @@ class AlarmService {
   /// under that (12 days of 5 prayers) and top it up whenever the app opens.
   static const _maxScheduled = 60;
 
+  /// The opening takbir of the Adzan from Masjidil Haram, Makkah, recorded
+  /// by Seyfula Islam (CC BY 3.0). Trimmed to 26 seconds because iOS plays
+  /// nothing longer than 30 seconds for a notification.
+  static const _sound = 'adzan';
+
+  /// Android fixes a channel's sound when it is created, so a new sound
+  /// needs a new channel id.
+  static const _channel = 'adzan';
+  static const _oldChannels = ['prayer_alarm'];
+
   static const _android = AndroidNotificationDetails(
-    'prayer_alarm',
+    _channel,
     'Prayer times',
     channelDescription: 'An alarm at each of the five daily prayers',
     importance: Importance.max,
@@ -23,12 +33,15 @@ class AlarmService {
     category: AndroidNotificationCategory.alarm,
     audioAttributesUsage: AudioAttributesUsage.alarm,
     visibility: NotificationVisibility.public,
+    playSound: true,
+    sound: RawResourceAndroidNotificationSound(_sound),
   );
 
   static const _ios = DarwinNotificationDetails(
     presentAlert: true,
     presentSound: true,
     presentBanner: true,
+    sound: '$_sound.caf',
   );
 
   Future<void> init() async {
@@ -43,6 +56,15 @@ class AlarmService {
         ),
       ),
     );
+    if (Platform.isAndroid) {
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      for (final id in _oldChannels) {
+        await android?.deleteNotificationChannel(channelId: id);
+      }
+    }
   }
 
   Future<bool> isAllowed() async {

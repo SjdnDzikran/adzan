@@ -18,3 +18,16 @@ After changing `assets/images/app_icon*.png`, regenerate the launcher icons:
 ```sh
 dart run flutter_launcher_icons
 ```
+
+## Sound
+
+Each alarm plays the opening takbir (Allahu Akbar four times, 26.6 s) of the Adzan recorded at Masjidil Haram, Makkah, on 21 January 2013 by Seyfula Islam, published on Wikimedia Commons under CC BY 3.0 ([source](https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm)). Only the takbir is used because:
+
+- iOS plays at most 30 seconds of a notification sound.
+- The takbir is the same in all five calls, so the Subuh call's extra line ("as-salatu khayrun minan naum") never plays at the wrong prayer.
+- The full recording is cut off before its last line.
+
+The clip was cut from 7.0 s to 33.6 s, made mono, loudness-normalised to -14 LUFS and given short fades:
+
+- iOS: `ios/Runner/adzan.caf` (IMA4), set as `DarwinNotificationDetails.sound`.
+- Android: `android/app/src/main/res/raw/adzan.mp3`, on the `adzan` channel, played on the alarm stream. Android locks a channel's sound when the channel is created, so the old `prayer_alarm` channel is deleted at start-up. `res/raw/keep.xml` stops release builds from stripping the file.
