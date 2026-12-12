@@ -1,5 +1,11 @@
 # Adzan — Art Direction & Asset Notes
 
+> **Current set (2026-12-13): "One place, five lights."** Every image now shows the same traditional Javanese *tajug* village mosque (three-tiered terracotta roof with a *mustaka* finial, whitewashed walls, open wooden *serambi*) on a rise among flooded terraced rice paddies, with coconut palms, banana trees and a misty volcano behind. Same viewpoint everywhere; only the time-of-day light changes. This replaced the earlier dome-on-sand-hills set, which read as a desert; that set is archived in `design/candidates/desert/` and the notes below about domes, archways and lanterns describe it.
+>
+> - Tiles: generated with Gemini from one master scene (`design/candidates/village/master.png`) used as the reference for every light, then trimmed 1.5% at the rim and resized to 1024×1024. Raw generations are in `design/candidates/village/`.
+> - Backgrounds: Gemini's image quota ran out before the full-screen backgrounds, so they were composited from the 1024 scenes: the band from y 30% to 92% of the source, scaled to 1290 wide and faded with smoothstep into `#FCFCFC` (30% of the band at the top, 32% at the bottom). `bg_permission` uses the Subuh tile, art band y 17%–50%; `bg_active` uses the morning master, art band y 11%–44%. Regenerate them as native panoramas when the quota allows.
+> - Text check: rendering the bento grid with each prayer in the big tile shows all text on open sky. In the text box (x 0–60%, y 0–50%) every light tile clears 11.5:1 for `#111111` at its worst pixel, and Isya clears 13:1 on average for `#FCFCFC`, with a few mist pixels lower.
+
 ## 1. Visual Research Takeaways (Calm Full-Bleed Illustrated iOS Apps)
 
 Surveyed calm, single-purpose iOS apps where full-bleed artwork carries the UI (*Pillars*, *Headspace*, *Oak*, *Hello Weather*, *Rise*, *Not Boring Weather*, *Endel*, *Sunlitt*) alongside the *Allo* typeface specimen (`allo.joshpuckett.me`):

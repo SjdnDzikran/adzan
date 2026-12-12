@@ -25,7 +25,7 @@ Adzan does one thing. It reminds you when it's time to pray Subuh, Dzuhur, Ashar
 - **Nothing to set up**: one tap and the alarms are on
 - **Works offline** once your times have loaded
 - **Today at a glance**: the next prayer and a countdown, with the rest of the day around it
-- **Hand-painted look**: every prayer has its own watercolour, from dawn to night
+- **Hand-painted look**: one Javanese village mosque among the rice fields, painted at each of the five prayers, from dawn to night
 - **No accounts, no ads, no analytics**
 
 ## Download
