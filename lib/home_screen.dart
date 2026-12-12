@@ -1,18 +1,21 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'alarm_service.dart';
 import 'prayer_bento.dart';
 import 'prayer_service.dart';
+import 'scene.dart';
 import 'theme.dart';
 
 enum _Phase { checking, needsPermission, active }
 
-/// The whole app: one screen, two looks.
-/// - Notifications not allowed: the dawn background and one button.
-/// - Allowed: the settled background, the next prayer and today's times.
+/// The whole app: one screen. A picture of the current prayer period on top,
+/// and a paper sheet below it holding either:
+/// - notifications not allowed: one line of copy and one button, or
+/// - allowed: the next prayer and today's times.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.alarms});
 
@@ -98,68 +101,97 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final bg = switch (_phase) {
-      _Phase.checking => null,
-      _Phase.needsPermission => 'assets/images/bg_permission.png',
-      _Phase.active => 'assets/images/bg_active.png',
-    };
+    final s = _schedule;
+    final period = _phase == _Phase.active && s != null
+        ? s.period
+        : periodByHour(DateTime.now());
+    final bottom = MediaQuery.paddingOf(context).bottom;
 
-    return Scaffold(
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 700),
-            switchInCurve: easeOut,
-            switchOutCurve: easeOut,
-            child: bg == null
-                ? const ColoredBox(color: Palette.paper)
-                : Image.asset(
-                    bg,
-                    key: ValueKey(bg),
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                  ),
-          ),
-          SafeArea(
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 450),
-              switchInCurve: easeOut,
-              switchOutCurve: easeOut,
-              transitionBuilder: (child, anim) => FadeTransition(
-                opacity: anim,
-                child: SlideTransition(
-                  position: Tween(
-                    begin: const Offset(0, 0.02),
-                    end: Offset.zero,
-                  ).animate(anim),
-                  child: child,
-                ),
-              ),
-              child: switch (_phase) {
-                _Phase.checking => const SizedBox.shrink(),
-                _Phase.needsPermission => _PermissionView(
-                  key: const ValueKey('p'),
-                  busy: _busy,
-                  onAllow: _allow,
-                ),
-                _Phase.active => _ActiveView(
-                  key: const ValueKey('a'),
-                  schedule: _schedule,
-                  failed: _loadFailed,
-                  onRetry: _loadAndSchedule,
-                ),
-              },
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: Scene.isDark(period)
+          ? SystemUiOverlayStyle.light.copyWith(
+              statusBarColor: const Color(0x00000000),
+            )
+          : SystemUiOverlayStyle.dark.copyWith(
+              statusBarColor: const Color(0x00000000),
             ),
-          ),
-        ],
+      child: Scaffold(
+        backgroundColor: Palette.paper,
+        body: _phase == _Phase.checking
+            ? const SizedBox.shrink()
+            : Column(
+                children: [
+                  // The picture fills whatever the content leaves, right up
+                  // behind the status bar. The paper sheet below laps over its
+                  // bottom edge with rounded corners.
+                  Expanded(
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Scene(period: period),
+                        const Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: -1,
+                          height: _sheetRadius + 1,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: Palette.paper,
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(_sheetRadius),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 450),
+                    curve: easeOut,
+                    alignment: Alignment.topCenter,
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 450),
+                      switchInCurve: easeOut,
+                      switchOutCurve: easeOut,
+                      transitionBuilder: (child, anim) => FadeTransition(
+                        opacity: anim,
+                        child: SlideTransition(
+                          position: Tween(
+                            begin: const Offset(0, 0.02),
+                            end: Offset.zero,
+                          ).animate(anim),
+                          child: child,
+                        ),
+                      ),
+                      child: Padding(
+                        key: ValueKey(_phase),
+                        // Clear of the gesture bar or home indicator, and
+                        // never closer than 44 to the bottom edge.
+                        padding: EdgeInsets.only(
+                          bottom: bottom + 10 < 44 ? 44 : bottom + 10,
+                        ),
+                        child: _phase == _Phase.needsPermission
+                            ? _PermissionView(busy: _busy, onAllow: _allow)
+                            : _ActiveView(
+                                schedule: s,
+                                failed: _loadFailed,
+                                onRetry: _loadAndSchedule,
+                              ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
       ),
     );
   }
 }
 
+const _sheetRadius = 28.0;
+
 class _PermissionView extends StatelessWidget {
-  const _PermissionView({super.key, required this.busy, required this.onAllow});
+  const _PermissionView({required this.busy, required this.onAllow});
 
   final bool busy;
   final VoidCallback onAllow;
@@ -167,11 +199,11 @@ class _PermissionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(28, 0, 28, 24),
+      padding: const EdgeInsets.fromLTRB(28, 4, 28, 0),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Spacer(),
           Text(
             'Let Adzan call you\nto prayer.',
             style: allo(36, weight: 640, height: 1.08, tracking: -0.6),
@@ -194,7 +226,6 @@ class _PermissionView extends StatelessWidget {
 
 class _ActiveView extends StatelessWidget {
   const _ActiveView({
-    super.key,
     required this.schedule,
     required this.failed,
     required this.onRetry,
@@ -209,11 +240,11 @@ class _ActiveView extends StatelessWidget {
     final s = schedule;
     if (s == null) {
       return Padding(
-        padding: const EdgeInsets.fromLTRB(28, 0, 28, 24),
+        padding: const EdgeInsets.fromLTRB(28, 4, 28, 0),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Spacer(),
             Text(
               failed
                   ? 'Couldn’t reach the prayer times.'
@@ -231,10 +262,10 @@ class _ActiveView extends StatelessWidget {
 
     final next = s.next;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          const Spacer(),
           if (next != null)
             // When a prayer's time arrives the next one takes the big tile.
             // A new key makes the grid fade out and deal itself in again.
@@ -249,7 +280,7 @@ class _ActiveView extends StatelessWidget {
                 now: s.now,
               ),
             ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           Text(
             'Alarms are on. Nothing to set.',
             style: allo(14, color: Palette.dim),

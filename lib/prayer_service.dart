@@ -49,10 +49,40 @@ class PrayerSchedule {
     return null;
   }
 
+  /// Which of the five scenes fits the sky right now: the latest prayer that
+  /// has begun. Subuh's dawn gives way to daylight about 90 minutes in, after
+  /// sunrise, so the rest of the morning shows the Dzuhur scene.
+  String get period {
+    final n = now;
+    Prayer? last;
+    for (final p in prayers) {
+      if (p.time.isAfter(n)) break;
+      last = p;
+    }
+    if (last == null) return 'Isya';
+    if (last.name == 'Subuh' &&
+        n.difference(last.time) > const Duration(minutes: 90)) {
+      return 'Dzuhur';
+    }
+    return last.name;
+  }
+
   List<Prayer> upcoming(int max) {
     final n = now;
     return prayers.where((p) => p.time.isAfter(n)).take(max).toList();
   }
+}
+
+/// A rough [PrayerSchedule.period] from the clock alone, for before the
+/// prayer times have loaded.
+String periodByHour(DateTime t) {
+  final h = t.hour + t.minute / 60;
+  if (h < 4.5) return 'Isya';
+  if (h < 6) return 'Subuh';
+  if (h < 15) return 'Dzuhur';
+  if (h < 18) return 'Ashar';
+  if (h < 19) return 'Maghrib';
+  return 'Isya';
 }
 
 /// Gets prayer times from the free Aladhan API (https://aladhan.com/prayer-times-api).

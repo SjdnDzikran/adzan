@@ -137,7 +137,8 @@ class _Tile extends StatelessWidget {
   final bool past;
   final DateTime? now;
 
-  /// Isya is the only night tile, so it is the only one with light text.
+  /// Isya is the only night tile (the kids studying by lamplight), so it is
+  /// the only one with light text.
   bool get _dark => prayer.name == 'Isya';
 
   static const _wash = {
@@ -175,6 +176,8 @@ class _Tile extends StatelessWidget {
               Image.asset(
                 'assets/images/tile_${prayer.name.toLowerCase()}.png',
                 fit: BoxFit.cover,
+                // The kids stand at the bottom; wide tiles crop backdrop.
+                alignment: Alignment.bottomCenter,
                 errorBuilder: (_, _, _) =>
                     ColoredBox(color: _wash[prayer.name] ?? Palette.paper),
               ),

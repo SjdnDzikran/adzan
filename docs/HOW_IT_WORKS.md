@@ -31,3 +31,7 @@ The clip was cut from 7.0 s to 33.6 s, made mono, loudness-normalised to -14 LUF
 
 - iOS: `ios/Runner/adzan.caf` (IMA4), set as `DarwinNotificationDetails.sound`.
 - Android: `android/app/src/main/res/raw/adzan.mp3`, on the `adzan` channel, played on the alarm stream. Android locks a channel's sound when the channel is created, so the old `prayer_alarm` channel is deleted at start-up. `res/raw/keep.xml` stops release builds from stripping the file.
+
+## Pictures
+
+The top of the screen shows one of five scenes (`assets/images/scene_*.png`), picked by `PrayerSchedule.period`: the latest prayer that has begun. Ninety minutes after Subuh the Dzuhur daylight scene takes over, so the morning isn't shown as dawn. Before the times have loaded, `periodByHour` guesses from the clock. The status bar turns light over the Isya night scene.
