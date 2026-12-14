@@ -137,24 +137,34 @@ class _Tile extends StatelessWidget {
   final bool past;
   final DateTime? now;
 
-  /// Isya is the only night tile (the kids studying by lamplight), so it is
-  /// the only one with light text.
+  /// Isya is the only night tile (the prayer hall under its chandelier), so
+  /// it is the only one with light text.
   bool get _dark => prayer.name == 'Isya';
 
   static const _wash = {
-    'Subuh': Color(0xFFE6E4F2),
-    'Dzuhur': Color(0xFFF3F4F6),
-    'Ashar': Color(0xFFF6EBD9),
-    'Maghrib': Color(0xFFF7DDD0),
-    'Isya': Color(0xFF2E3160),
+    'Subuh': Color(0xFFD9D3EE),
+    'Dzuhur': Color(0xFFF1E4CF),
+    'Ashar': Color(0xFFF5DDB8),
+    'Maghrib': Color(0xFFEFC7A8),
+    'Isya': Color(0xFF151B33),
   };
 
   @override
   Widget build(BuildContext context) {
     // Past prayers keep their artwork and only quiet their text.
     final base = _dark ? Palette.paper : Palette.ink;
-    final ink = past ? base.withValues(alpha: 0.5) : base;
-    final soft = base.withValues(alpha: past ? 0.42 : 0.62);
+    final ink = past ? base.withValues(alpha: 0.72) : base;
+    final soft = base.withValues(alpha: past ? 0.62 : 0.74);
+    // A soft glow in the paper (or night) colour keeps the text readable on
+    // the paintings without a visible band.
+    final halo = [
+      Shadow(
+        color: (_dark ? const Color(0xFF0E1226) : Palette.paper).withValues(
+          alpha: _dark ? 0.7 : 0.85,
+        ),
+        blurRadius: 14,
+      ),
+    ];
     final time = hm(prayer.time);
 
     return Semantics(
@@ -174,9 +184,9 @@ class _Tile extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               Image.asset(
-                'assets/images/tile_${prayer.name.toLowerCase()}.png',
+                'assets/images/tile_${prayer.name.toLowerCase()}.jpg',
                 fit: BoxFit.cover,
-                // The kids stand at the bottom; wide tiles crop backdrop.
+                // The subject sits low; wide tiles crop the top first.
                 alignment: Alignment.bottomCenter,
                 errorBuilder: (_, _, _) =>
                     ColoredBox(color: _wash[prayer.name] ?? Palette.paper),
@@ -189,7 +199,11 @@ class _Tile extends StatelessWidget {
                         children: [
                           Text(
                             'Next prayer',
-                            style: allo(14, weight: 500, color: soft),
+                            style: allo(
+                              14,
+                              weight: 500,
+                              color: soft,
+                            ).copyWith(shadows: halo),
                           ),
                           const SizedBox(height: 2),
                           Text(
@@ -199,7 +213,7 @@ class _Tile extends StatelessWidget {
                               weight: 680,
                               color: ink,
                               height: 1.1,
-                            ),
+                            ).copyWith(shadows: halo),
                           ),
                           Text(
                             time,
@@ -209,11 +223,15 @@ class _Tile extends StatelessWidget {
                               color: ink,
                               height: 1.05,
                               tracking: -1.2,
-                            ),
+                            ).copyWith(shadows: halo),
                           ),
                           Text(
                             'in ${until(prayer.time.difference(now!))}',
-                            style: allo(14, weight: 500, color: soft),
+                            style: allo(
+                              14,
+                              weight: 500,
+                              color: soft,
+                            ).copyWith(shadows: halo),
                           ),
                         ],
                       )
@@ -222,7 +240,11 @@ class _Tile extends StatelessWidget {
                         children: [
                           Text(
                             prayer.name,
-                            style: allo(14, weight: 500, color: soft),
+                            style: allo(
+                              14,
+                              weight: 500,
+                              color: soft,
+                            ).copyWith(shadows: halo),
                           ),
                           Text(
                             time,
@@ -231,7 +253,7 @@ class _Tile extends StatelessWidget {
                               weight: 560,
                               color: ink,
                               height: 1.15,
-                            ),
+                            ).copyWith(shadows: halo),
                           ),
                         ],
                       ),

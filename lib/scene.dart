@@ -15,11 +15,11 @@ class Scene extends StatelessWidget {
 
   /// Shown while an image loads, or if one is missing.
   static const _sky = {
-    'Subuh': Color(0xFFCBD3F2),
-    'Dzuhur': Color(0xFFBFE3FA),
-    'Ashar': Color(0xFFF8E2B8),
-    'Maghrib': Color(0xFFF7C3A8),
-    'Isya': Color(0xFF1E2550),
+    'Subuh': Color(0xFF8E8CCB),
+    'Dzuhur': Color(0xFF8CC2EE),
+    'Ashar': Color(0xFFF3C79A),
+    'Maghrib': Color(0xFFF2B9A6),
+    'Isya': Color(0xFF1B2246),
   };
 
   @override
@@ -34,11 +34,11 @@ class Scene extends StatelessWidget {
         layoutBuilder: (current, previous) =>
             Stack(fit: StackFit.expand, children: [...previous, ?current]),
         child: Image.asset(
-          'assets/images/scene_${period.toLowerCase()}.png',
+          'assets/images/scene_${period.toLowerCase()}.jpg',
           key: ValueKey(period),
           fit: BoxFit.cover,
-          // The subject sits a little below the middle; crop sky first.
-          alignment: const Alignment(0, 0.35),
+          // The domes and arcade sit just below the middle; crop sky first.
+          alignment: const Alignment(0, 0.3),
           errorBuilder: (_, _, _) => ColoredBox(color: sky),
         ),
       ),

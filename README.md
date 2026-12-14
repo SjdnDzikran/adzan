@@ -25,8 +25,8 @@ Adzan does one thing. It reminds you when it's time to pray Subuh, Dzuhur, Ashar
 - **Nothing to set up**: one tap and the alarms are on
 - **Works offline** once your times have loaded
 - **Today at a glance**: the next prayer and a countdown, with the rest of the day around it
-- **A picture that follows the sky**: the little mosque from the app icon at dawn, midday, afternoon, sunset and night, changing with each prayer
-- **Two kids through the day**: waking up for Subuh, lunch at Dzuhur, watering plants at Ashar, a bike ride at Maghrib and homework at Isya
+- **A picture that follows the sky**: a watercolour mosque courtyard at dawn, midday, afternoon, sunset and night, changing with each prayer
+- **A painting for every prayer**: dawn prayer in the hall, midday light in the dome, an afternoon walk under the arches, sunset beams over the rows, and evening reading under the chandelier
 - **No accounts, no ads, no analytics**
 
 ## Download
@@ -38,7 +38,7 @@ Adzan isn't on the App Store or Google Play yet.
 - Prayer times from [Aladhan](https://aladhan.com)
 - Typeface: [Allo](https://allo.joshpuckett.me) by Josh Puckett, under the SIL Open Font License
 - Adzan recording from Masjidil Haram, Makkah, by [Seyfula Islam](https://commons.wikimedia.org/wiki/File:Adhan,_Great_Mosque_of_Mecca_-_Jan_21,_2013.webm), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), trimmed to its opening takbir
-- App icon made with Google Gemini; scenes and tiles made with OpenAI's image model
+- App icon made with Google Gemini; paintings made with Google Gemini and OpenAI's image model
 
 ## License
 
